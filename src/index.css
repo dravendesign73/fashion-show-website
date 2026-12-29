@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #F3F1ED;
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080808;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2f2b27;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A38B70;
+  }
+}
+
+.editorial-hairline {
+  border-color: rgba(243, 241, 237, 0.14);
+}
+
+.editorial-pill-filled {
+  background-color: #D5BEA4;
+  color: #080808;
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+.editorial-pill-filled:hover {
+  background-color: #e4d1bc;
+  transform: translateY(-1px);
+}
+
+.editorial-pill-outline {
+  border: 1px solid rgba(213, 190, 164, 0.65);
+  color: #F3F1ED;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+.editorial-pill-outline:hover {
+  background-color: rgba(213, 190, 164, 0.12);
+  border-color: #D5BEA4;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial custom cursor hide on desktop when active */
+@media (pointer: fine) {
+  .has-custom-cursor {
+    cursor: none;
+  }
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor input,
+  .has-custom-cursor select {
+    cursor: none;
+  }
+}
